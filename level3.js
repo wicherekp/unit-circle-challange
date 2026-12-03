@@ -13,30 +13,34 @@ class Level3Engine {
             if (this.game.level === 3) this.render();
         });
 
-        const values = [
-            { latex: '0', numeric: 0 },
-            { latex: '-\\frac{1}{2}', numeric: -0.5 },
-            { latex: '\\frac{1}{2}', numeric: 0.5 },
-            { latex: '-\\frac{\\sqrt{2}}{2}', numeric: -Math.sqrt(2) / 2 },
-            { latex: '\\frac{\\sqrt{2}}{2}', numeric: Math.sqrt(2) / 2 },
-            { latex: '-\\frac{\\sqrt{3}}{2}', numeric: -Math.sqrt(3) / 2 },
-            { latex: '\\frac{\\sqrt{3}}{2}', numeric: Math.sqrt(3) / 2 },
-            { latex: '-1', numeric: -1 },
-            { latex: '1', numeric: 1 }
+        const sinCosValues = [
+            { numeric: 0, labels: ['0'] },
+            { numeric: 0.5, labels: ['\\frac{1}{2}'] },
+            { numeric: -0.5, labels: ['-\\frac{1}{2}'] },
+            { numeric: Math.SQRT2 / 2, labels: ['\\frac{\\sqrt{2}}{2}', '\\frac{1}{\\sqrt{2}}'] },
+            { numeric: -Math.SQRT2 / 2, labels: ['-\\frac{\\sqrt{2}}{2}', '-\\frac{1}{\\sqrt{2}}'] },
+            { numeric: Math.sqrt(3) / 2, labels: ['\\frac{\\sqrt{3}}{2}'] },
+            { numeric: -Math.sqrt(3) / 2, labels: ['-\\frac{\\sqrt{3}}{2}'] },
+            { numeric: 1, labels: ['1'] },
+            { numeric: -1, labels: ['-1'] }
         ];
 
-        const matches = (actual, expected) => Math.abs(actual - expected) < 1e-10;
-
-        this.questionBank = [];
-        values.forEach(value => {
-            this.questionBank.push({
-                label: `\\sin \\alpha = ${value.latex}`,
-                solutions: this.game.points.filter(point => matches(point.y, value.numeric))
+        this.equations = [];
+        ['sin', 'cos'].forEach(fn => {
+            sinCosValues.forEach(value => {
+                this.equations.push({ fn, numeric: value.numeric, labels: value.labels });
             });
-            this.questionBank.push({
-                label: `\\cos \\alpha = ${value.latex}`,
-                solutions: this.game.points.filter(point => matches(point.x, value.numeric))
-            });
+        });
+        [
+            { numeric: 0, labels: ['0'] },
+            { numeric: Math.sqrt(3) / 3, labels: ['\\frac{\\sqrt{3}}{3}', '\\frac{1}{\\sqrt{3}}'] },
+            { numeric: -Math.sqrt(3) / 3, labels: ['-\\frac{\\sqrt{3}}{3}', '-\\frac{1}{\\sqrt{3}}'] },
+            { numeric: 1, labels: ['1'] },
+            { numeric: -1, labels: ['-1'] },
+            { numeric: Math.sqrt(3), labels: ['\\sqrt{3}'] },
+            { numeric: -Math.sqrt(3), labels: ['-\\sqrt{3}'] }
+        ].forEach(value => {
+            this.equations.push({ fn: 'tan', numeric: value.numeric, labels: value.labels });
         });
     }
 
@@ -46,14 +50,41 @@ class Level3Engine {
 
         let equation;
         do {
-            equation = this.questionBank[Math.floor(Math.random() * this.questionBank.length)];
-        } while (this.questionBank.length > 1 && equation === this.lastEquation);
+            equation = this.equations[Math.floor(Math.random() * this.equations.length)];
+        } while (
+            this.lastEquation &&
+            equation.fn === this.lastEquation.fn &&
+            equation.numeric === this.lastEquation.numeric
+        );
 
-        this.lastEquation = equation;
+        const label = equation.labels[Math.floor(Math.random() * equation.labels.length)];
+        let solutions;
+
+        if (equation.fn === 'sin') {
+            solutions = this.game.points.filter(p =>
+                Math.abs(p.y - equation.numeric) < 1e-10
+            );
+        } else if (equation.fn === 'cos') {
+            solutions = this.game.points.filter(p =>
+                Math.abs(p.x - equation.numeric) < 1e-10
+            );
+        } else {
+            solutions = this.game.points.filter(p =>
+                Math.abs(p.x) > 1e-10 &&
+                Math.abs(p.y / p.x - equation.numeric) < 1e-10
+            );
+        }
+
+        this.lastEquation = {
+            fn: equation.fn,
+            numeric: equation.numeric,
+            label,
+            solutions
+        };
 
         const qSpan = document.getElementById('target-question');
         if (qSpan) {
-            qSpan.innerHTML = `\\( ${equation.label} \\)`;
+            qSpan.innerHTML = `\\( \\${equation.fn} \\alpha = ${label} \\)`;
             if (window.MathJax) MathJax.typesetPromise([qSpan]);
         }
 

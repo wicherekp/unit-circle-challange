@@ -182,7 +182,7 @@ class UnitCircleGame {
         document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
         document.getElementById(`btn-l${lvl}`).classList.add('active');
         
-        const names = ["", "Angle Recognition", "Extended Range", "Equations (sin/cos)", "Tan / Cotan", "Complex Numbers"];
+        const names = ["", "Angle Recognition", "Extended Range", "Equations (sin/cos/tan)", "Tan / Cotan", "Complex Numbers"];
         document.getElementById('level-name').innerText = `Level ${lvl}: ${names[lvl]}`;
         
         this.updateProgressUI();
