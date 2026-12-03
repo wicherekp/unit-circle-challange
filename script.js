@@ -26,6 +26,8 @@ class UnitCircleGame {
         this.showTempTriangle = true;
         this.hoveredPoint = null;
 
+        this.level3 = new Level3Engine(this);
+
         this.init();
     }
 
@@ -96,6 +98,11 @@ class UnitCircleGame {
     // 3. GAMEPLAY & INPUT
     // =========================================================================
     startNewTurn() {
+        if (this.level === 3) {
+            this.level3.startNewTurn();
+            return;
+        }
+
         let randomPoint;
         do {
             randomPoint = this.points[Math.floor(Math.random() * this.points.length)];
@@ -125,6 +132,11 @@ class UnitCircleGame {
     }
 
     handleClick(e) {
+        if (this.level === 3) {
+            this.level3.handleClick(e);
+            return;
+        }
+
         const rect = this.canvas.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
@@ -140,6 +152,11 @@ class UnitCircleGame {
     }
 
     handleMouseMove(e) {
+        if (this.level === 3) {
+            this.level3.handleMouseMove(e);
+            return;
+        }
+
         const rect = this.canvas.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
@@ -225,6 +242,11 @@ class UnitCircleGame {
     // 5. RENDERING ENGINE
     // =========================================================================
     render() {
+        if (this.level === 3) {
+            this.level3.render();
+            return;
+        }
+
         this.ctx.clearRect(0, 0, this.size, this.size);
         
         this.drawAxes();
