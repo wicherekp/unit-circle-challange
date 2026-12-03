@@ -154,6 +154,52 @@ class Level3Engine {
         this.render();
     }
 
+    drawHelperForPoint(point, arcRadius) {
+        if (!point) return;
+
+        const game = this.game;
+        const hX = game.toCanvasX(point.x);
+        const hY = game.toCanvasY(point.y);
+        const angle = Math.atan2(point.y, point.x);
+
+        game.ctx.save();
+
+        game.ctx.strokeStyle = 'var(--colF)';
+        game.ctx.lineWidth = 2.5;
+        game.ctx.setLineDash([5, 5]);
+        game.ctx.beginPath();
+        game.ctx.moveTo(game.centerX, game.centerY);
+        game.ctx.lineTo(hX, hY);
+        game.ctx.stroke();
+
+        game.ctx.strokeStyle = '#94a3b8';
+        game.ctx.setLineDash([2, 3]);
+        game.ctx.beginPath();
+        game.ctx.moveTo(hX, hY);
+        game.ctx.lineTo(hX, game.centerY);
+        game.ctx.stroke();
+
+        // game.ctx.beginPath();
+        // game.ctx.moveTo(hX, hY);
+        // game.ctx.lineTo(game.centerX, hY);
+        // game.ctx.stroke();
+
+        game.ctx.setLineDash([]);
+        game.ctx.strokeStyle = 'var(--colF)';
+        game.ctx.beginPath();
+        game.ctx.arc(hX, hY, 12, 0, Math.PI * 2);
+        game.ctx.stroke();
+
+        game.ctx.strokeStyle = 'var(--colF)';
+        game.ctx.lineWidth = 2.5;
+        game.ctx.beginPath();
+        game.ctx.arc(game.centerX, game.centerY, arcRadius, 0, -angle, true);
+        game.ctx.stroke();
+
+        game.ctx.setLineDash([]);
+        game.ctx.restore();
+    }
+
     render() {
         const game = this.game;
         game.ctx.clearRect(0, 0, game.size, game.size);
@@ -163,6 +209,27 @@ class Level3Engine {
         game.drawMainCircle();
         game.drawPoints();
 
+        if (this.game.showTempTriangle) {
+            if (this.ansFirst === null) {
+                if (this.hoveredPoint) {
+                    this.drawHelperForPoint(this.hoveredPoint, 24);
+                }
+            } else {
+                this.drawHelperForPoint(this.ansFirst, 24);
+
+                if (this.ansSecond !== null) {
+                    this.drawHelperForPoint(this.ansSecond, 38);
+                } else if (
+                    this.lastEquation &&
+                    this.lastEquation.solutions.length === 2 &&
+                    this.hoveredPoint &&
+                    this.hoveredPoint !== this.ansFirst
+                ) {
+                    this.drawHelperForPoint(this.hoveredPoint, 38);
+                }
+            }
+        }
+
         if (this.hoveredPoint) {
             const hX = game.toCanvasX(this.hoveredPoint.x);
             const hY = game.toCanvasY(this.hoveredPoint.y);
@@ -171,20 +238,6 @@ class Level3Engine {
             game.ctx.beginPath();
             game.ctx.arc(hX, hY, 12, 0, Math.PI * 2);
             game.ctx.stroke();
-        }
-
-        if (this.ansFirst !== null && this.ansSecond === null && this.mousePos !== null) {
-            const originX = game.toCanvasX(this.ansFirst.x);
-            const originY = game.toCanvasY(this.ansFirst.y);
-
-            game.ctx.strokeStyle = 'var(--colF)';
-            game.ctx.lineWidth = 2;
-            game.ctx.setLineDash([5, 5]);
-            game.ctx.beginPath();
-            game.ctx.moveTo(originX, originY);
-            game.ctx.lineTo(this.mousePos.x, this.mousePos.y);
-            game.ctx.stroke();
-            game.ctx.setLineDash([]);
         }
 
         if (this.lastEquation && this.lastEquation.solutions.length === 2 && this.ansFirst !== null) {
