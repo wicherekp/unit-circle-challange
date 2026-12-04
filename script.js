@@ -261,7 +261,7 @@ class UnitCircleGame {
         if (questionLabel) {
             questionLabel.textContent = (lvl === 3 || lvl === 4) ? 'FIND ANGLE(S)' : 'Find angle';
         }
-        const names = ["", "Angle Recognition", "Extended Range", "Equations (sin/cos/tan)", "Tan / Cotan", "Complex Numbers"];
+        const names = ["", "Angle Recognition", "Extended Range", "Equations (sin/cos/tan)", "HL equations", "Complex Numbers"];
         document.getElementById('level-name').innerText = `Level ${lvl}: ${names[lvl]}`;
         
         this.updateProgressUI();
