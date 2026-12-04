@@ -249,9 +249,21 @@ class UnitCircleGame {
         const messages = {
             10: '10 pts!  You\'re getting it!',
             20: '20 pts!  Solid streak!',
+            25: '25 pts!  ...',
             30: '30 pts!  Unstoppable!',
             40: '40 pts!  Asian Level Math!', 
-            50: '50 pts!  Why are you even here?! Go learn something else...'
+            45: '45 pts!  This doesn\'t go on your CV, right?',
+            50: '50 pts!  Why are you even here?! Go learn something else...',
+            55: '55 pts!  Seriously, go touch some grass!',
+            60: '60 pts!  Blink twice if a math teacher is holding you hostage.',
+            65: '65 pts!  The unit circle isn\'t going to date you, you know.',
+            70: '70 pts!  At this point you\'re just bullying the radians.',
+            75: '75 pts!  This doesn\'t go on your CV, right?',
+            80: '80 pts!  No social life, just sin, cos, and vibes.',
+            85: '85 pts!  Seek professional help   (or a Fields Medal)',
+            90: '90 pts!  Stop. The developer didn\'t even test this far.',
+            95: '95 pts!  Fine, you own the website now.',
+            100: '100 pts!  Sadly it\'s really the last milestone. Congrats, I guess?  But no, seriously, I\'m impressed. Best wishes for your future life!'
         };
 
         const toast = document.getElementById('milestone-toast');
