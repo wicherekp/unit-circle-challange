@@ -9,6 +9,36 @@ body { background-color: var(--colWhite); color: var(--colA); font-family: sans-
 .sidebar button.active { background-color: var(--colF); color: white; }
 canvas { cursor: default; background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
 
+/* 4-row × 5-column progress grid */
+#progress-dots {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Keep tall mathematical expressions from changing canvas position */
+#target-question {
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Subtle copyright footer */
+.copyright-footer {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--colC);
+    opacity: 0.65;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
 @keyframes popIn {
     0% { transform: scale(0); opacity: 0; }
     70% { transform: scale(1.2); opacity: 1; }
