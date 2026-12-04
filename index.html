@@ -9,6 +9,7 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
     <link rel="stylesheet" href="style.css">
     <script src="level3.js" defer></script>
+    <script src="level4.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -24,7 +25,7 @@
             <button onclick="game.setLevel(1)" id="btn-l1" class="w-full text-left p-3 rounded transition active">L1: Angle Recognition</button>
             <button onclick="game.setLevel(2)" id="btn-l2" class="w-full text-left p-3 rounded transition">L2: Extended Range</button>
             <button onclick="game.setLevel(3)" id="btn-l3" class="w-full text-left p-3 rounded transition">L3: Equations (sin/cos/tan)</button>
-            <button onclick="game.setLevel(4)" id="btn-l4" class="w-full text-left p-3 rounded transition hidden">L4: Tan / Cotan</button>
+            <button onclick="game.setLevel(4)" id="btn-l4" class="w-full text-left p-3 rounded transition">L4: Equations (HL)</button>
             <button onclick="game.setLevel(5)" id="btn-l5" class="w-full text-left p-3 rounded transition hidden">L5: Complex Numbers</button>
         </nav>
 
@@ -44,7 +45,7 @@
 
     <main class="flex-1 flex flex-col items-center justify-center p-8 relative">
         <div id="question-container" class="mb-8 flex flex-col items-center bg-white px-8 py-4 rounded-2xl shadow-sm border border-gray-100">
-            <span class="text-sm uppercase tracking-widest text-colC font-bold mb-2">Find angle</span>
+            <span id="question-label" class="text-sm uppercase tracking-widest text-colC font-bold mb-2">Find angle</span>
             <div id="target-question" class="text-5xl font-serif text-colA">...</div>
             <div id="milestone-toast" role="status" aria-live="polite"></div>
         </div>

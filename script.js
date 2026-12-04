@@ -27,6 +27,7 @@ class UnitCircleGame {
         this.hoveredPoint = null;
 
         this.level3 = new Level3Engine(this);
+        this.level4 = new Level4Engine(this);
 
         this.score = 0;
         this.sessionHighScore = 0;
@@ -41,6 +42,23 @@ class UnitCircleGame {
             const isFullyCorrect = solutions.length > 0 && correctCount === solutions.length;
 
             originalEvaluateAnswer();
+
+            if (isFullyCorrect) {
+                this.score += 1;
+            } else {
+                this.score = 0;
+            }
+            this.updateScore();
+        };
+
+        const originalLevel4EvaluateAnswer = this.level4.evaluateAnswer.bind(this.level4);
+        this.level4.evaluateAnswer = () => {
+            const solutions = this.level4.lastEquation ? this.level4.lastEquation.solutions : [];
+            const selected = [this.level4.ansFirst, this.level4.ansSecond].filter(Boolean);
+            const correctCount = selected.filter(point => solutions.includes(point)).length;
+            const isFullyCorrect = solutions.length > 0 && correctCount === solutions.length;
+
+            originalLevel4EvaluateAnswer();
 
             if (isFullyCorrect) {
                 this.score += 1;
@@ -143,6 +161,10 @@ class UnitCircleGame {
             this.level3.startNewTurn();
             return;
         }
+        if (this.level === 4) {
+            this.level4.startNewTurn();
+            return;
+        }
 
         let randomPoint;
         do {
@@ -177,6 +199,10 @@ class UnitCircleGame {
             this.level3.handleClick(e);
             return;
         }
+        if (this.level === 4) {
+            this.level4.handleClick(e);
+            return;
+        }
 
         const rect = this.canvas.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
@@ -195,6 +221,10 @@ class UnitCircleGame {
     handleMouseMove(e) {
         if (this.level === 3) {
             this.level3.handleMouseMove(e);
+            return;
+        }
+        if (this.level === 4) {
+            this.level4.handleMouseMove(e);
             return;
         }
 
@@ -227,6 +257,10 @@ class UnitCircleGame {
         document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
         document.getElementById(`btn-l${lvl}`).classList.add('active');
         
+        const questionLabel = document.getElementById('question-label');
+        if (questionLabel) {
+            questionLabel.textContent = (lvl === 3 || lvl === 4) ? 'FIND ANGLE(S)' : 'Find angle';
+        }
         const names = ["", "Angle Recognition", "Extended Range", "Equations (sin/cos/tan)", "Tan / Cotan", "Complex Numbers"];
         document.getElementById('level-name').innerText = `Level ${lvl}: ${names[lvl]}`;
         
@@ -319,6 +353,7 @@ class UnitCircleGame {
 
     getLevelInstructions() {
         if (this.level === 3) return this.level3.instructions;
+        if (this.level === 4) return this.level4.instructions;
         if (this.level === 2) return this.level2Instructions;
         return this.level1Instructions;
     }
@@ -329,6 +364,9 @@ class UnitCircleGame {
     render() {
         if (this.level === 3) {
             this.level3.render();
+            return;
+        } else if (this.level === 4) {
+            this.level4.render();
             return;
         }
 
