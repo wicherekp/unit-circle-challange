@@ -43,6 +43,7 @@
         <div id="question-container" class="mb-8 flex flex-col items-center bg-white px-8 py-4 rounded-2xl shadow-sm border border-gray-100">
             <span class="text-sm uppercase tracking-widest text-colC font-bold mb-2">Find angle</span>
             <div id="target-question" class="text-5xl font-serif text-colA">...</div>
+            <div id="milestone-toast" role="status" aria-live="polite"></div>
         </div>
 
         <div class="relative">
@@ -52,6 +53,7 @@
 
         <div class="mt-6 flex flex-col items-center">
             <div id="progress-dots" class="flex flex-wrap justify-center gap-2 mb-4 max-w-md"></div>
+            <div class="session-best">Session Best: <span id="session-high-score">0</span></div>
             <div id="level-name" class="text-xs text-colC uppercase tracking-[0.3em] font-semibold opacity-70">
                 Level 1: Angle Recognition
             </div>

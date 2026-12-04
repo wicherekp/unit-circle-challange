@@ -28,6 +28,26 @@ class UnitCircleGame {
 
         this.level3 = new Level3Engine(this);
 
+        this.score = 0;
+        this.sessionHighScore = 0;
+
+        const originalEvaluateAnswer = this.level3.evaluateAnswer.bind(this.level3);
+        this.level3.evaluateAnswer = () => {
+            const solutions = this.level3.lastEquation ? this.level3.lastEquation.solutions : [];
+            const selected = [this.level3.ansFirst, this.level3.ansSecond].filter(Boolean);
+            const correctCount = selected.filter(point => solutions.includes(point)).length;
+            const isFullyCorrect = solutions.length > 0 && correctCount === solutions.length;
+
+            originalEvaluateAnswer();
+
+            if (isFullyCorrect) {
+                this.score += 1;
+            } else {
+                this.score = 0;
+            }
+            this.updateScore();
+        };
+
         this.init();
     }
 
@@ -179,6 +199,8 @@ class UnitCircleGame {
     setLevel(lvl) {
         this.level = lvl;
         this.streak = 0;
+        this.score = 0;
+        this.updateScore();
         document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
         document.getElementById(`btn-l${lvl}`).classList.add('active');
         
@@ -217,6 +239,25 @@ class UnitCircleGame {
         }
     }
 
+    updateScore() {
+        if (this.score > this.sessionHighScore) {
+            this.sessionHighScore = this.score;
+            const highScoreElement = document.getElementById('session-high-score');
+            if (highScoreElement) highScoreElement.textContent = this.sessionHighScore;
+        }
+
+        const messages = {
+            10: '10 pts!  You\'re getting it!',
+            20: '20 pts!  Solid streak!',
+            30: '30 pts!  Unstoppable!',
+            40: '40 pts!  Asian Level Math!', 
+            50: '50 pts!  Why are you even here?! Go learn something else...'
+        };
+
+        const toast = document.getElementById('milestone-toast');
+        if (toast) toast.textContent = messages[this.score] || '';
+    }
+
     showFeedback(isCorrect) {
         const fb = document.getElementById('feedback');
         const imgName = isCorrect ? 'tick2.svg' : 'cross2.svg';
@@ -226,11 +267,14 @@ class UnitCircleGame {
 
         if (isCorrect) {
             this.streak = Math.min(this.streak + 1, this.maxStreak);
+            this.score += 1;
         } else {
             this.streak = 0;
+            this.score = 0;
         }
         
         this.updateProgressUI();
+        this.updateScore();
         setTimeout(() => {
             fb.classList.add('hidden');
             this.canvas.style.pointerEvents = 'auto';
