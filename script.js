@@ -30,6 +30,8 @@ class UnitCircleGame {
 
         this.score = 0;
         this.sessionHighScore = 0;
+        this.level1Instructions = "Click the point on the unit circle corresponding to the given angle in radians.";
+        this.level2Instructions = "Click the point on the unit circle corresponding to the given angle in radians within the extended range.";
 
         const originalEvaluateAnswer = this.level3.evaluateAnswer.bind(this.level3);
         this.level3.evaluateAnswer = () => {
@@ -61,6 +63,25 @@ class UnitCircleGame {
 
         this.updateProgressUI();
         this.startNewTurn();
+
+        const helpToggle = document.getElementById('help-toggle');
+        const levelHelp = document.getElementById('level-help');
+
+        if (helpToggle && levelHelp) {
+            helpToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                levelHelp.textContent = this.getLevelInstructions();
+                levelHelp.classList.toggle('hidden');
+            });
+
+            levelHelp.addEventListener('click', (e) => e.stopPropagation());
+
+            document.addEventListener('click', (e) => {
+                if (e.target !== helpToggle && e.target !== levelHelp && !levelHelp.contains(e.target)) {
+                    levelHelp.classList.add('hidden');
+                }
+            });
+        }
     }
 
     // =========================================================================
@@ -201,6 +222,8 @@ class UnitCircleGame {
         this.streak = 0;
         this.score = 0;
         this.updateScore();
+        const levelHelp = document.getElementById('level-help');
+        if (levelHelp) levelHelp.classList.add('hidden');
         document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
         document.getElementById(`btn-l${lvl}`).classList.add('active');
         
@@ -258,7 +281,7 @@ class UnitCircleGame {
             60: '60 pts!  Blink twice if a math teacher is holding you hostage.',
             65: '65 pts!  The unit circle isn\'t going to date you, you know.',
             70: '70 pts!  At this point you\'re just bullying the radians.',
-            75: '75 pts!  This doesn\'t go on your CV, right?',
+            75: '75 pts!  Even Pythagoras wouldn\'t flex this hard.',
             80: '80 pts!  No social life, just sin, cos, and vibes.',
             85: '85 pts!  Seek professional help   (or a Fields Medal)',
             90: '90 pts!  Stop. The developer didn\'t even test this far.',
@@ -292,6 +315,12 @@ class UnitCircleGame {
             this.canvas.style.pointerEvents = 'auto';
             if (isCorrect) this.startNewTurn();
         }, isCorrect ? 300 : 200);
+    }
+
+    getLevelInstructions() {
+        if (this.level === 3) return this.level3.instructions;
+        if (this.level === 2) return this.level2Instructions;
+        return this.level1Instructions;
     }
 
     // =========================================================================

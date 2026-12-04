@@ -9,6 +9,43 @@ body { background-color: var(--colWhite); color: var(--colA); font-family: sans-
 .sidebar button.active { background-color: var(--colF); color: white; }
 canvas { cursor: default; background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
 
+#help-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fff;
+    color: var(--colA);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+#level-help {
+    position: fixed;
+    top: 70px;
+    right: 18px;
+    max-width: 300px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--colA);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: left;
+    z-index: 1000;
+}
+
 /* 4-row × 5-column progress grid */
 #progress-dots {
     display: grid;
@@ -72,3 +109,5 @@ canvas { cursor: default; background: white; border-radius: 8px; box-shadow: 0 4
 #question-container {
     position: relative;
 }
+
+.hidden { display: none !important; }

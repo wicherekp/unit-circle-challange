@@ -6,6 +6,7 @@ class Level3Engine {
         this.ansSecond = null;
         this.hoveredPoint = null;
         this.mousePos = null;
+        this.instructions = "Click all angles α ∈ [0, 2π) on the unit circle that satisfy the equation.  Most equations have 2 solutions (some have 1).";
 
         this.game.canvas.addEventListener('mouseleave', () => {
             this.mousePos = null;
